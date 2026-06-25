@@ -1,0 +1,331 @@
+/* PanoramaWalkthrough.css */
+
+/* ─── Wrapper ─────────────────────────────────────────────────────────────── */
+.pano-wrapper {
+  position: relative;
+  width: 100vw;
+  height: calc(100vh - 86px - 57px); /* full viewport minus navbar and tab bar */
+  overflow: hidden;
+  background: #0a0a0a;
+  cursor: none;
+  outline: none;
+  user-select: none;
+}
+
+/* ─── Top accent line ─────────────────────────────────────────────────────── */
+.pano-top-line {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    #a2bb24 30%,
+    #a2bb24 70%,
+    transparent 100%
+  );
+  z-index: 20;
+}
+
+/* ─── Gradient overlays ───────────────────────────────────────────────────── */
+.pano-top-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 22%;
+  background: linear-gradient(to bottom, rgba(10,10,10,0.55) 0%, transparent 100%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.pano-bottom-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(to top, rgba(10,10,10,0.92) 0%, rgba(10,10,10,0.18) 60%, transparent 100%);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* ─── Vignette ────────────────────────────────────────────────────────────── */
+.pano-vignette {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 220px rgba(0, 0, 0, 0.5);
+  z-index: 11;
+  pointer-events: none;
+}
+
+/* ─── Custom cursor ───────────────────────────────────────────────────────── */
+.pano-cursor {
+  position: fixed;
+  width: 14px;
+  height: 14px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%) scale(1);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.2s ease;
+  mix-blend-mode: difference;
+}
+
+.pano-cursor.dragging {
+  transform: translate(-50%, -50%) scale(2.2);
+  border-color: #a2bb24;
+}
+
+/* ─── Panorama track ──────────────────────────────────────────────────────── */
+.pano-track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  display: flex;
+  align-items: stretch;
+  will-change: transform;
+}
+
+/* ─── Room ────────────────────────────────────────────────────────────────── */
+.pano-room {
+  position: relative;
+  width: 120vw;
+  height: 100%;
+  flex-shrink: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+/* Blend edges between rooms */
+.pano-room::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, rgba(10,10,10,0.72) 0%, transparent 12%, transparent 88%, rgba(10,10,10,0.72) 100%);
+  z-index: 1;
+}
+
+/* Cinematic overlay per room */
+.pano-room-cinematic {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(10,10,10,0.82) 0%, rgba(10,10,10,0.15) 35%, transparent 58%),
+    linear-gradient(to bottom, rgba(10,10,10,0.5) 0%, transparent 22%);
+  z-index: 2;
+}
+
+/* ─── Room label ──────────────────────────────────────────────────────────── */
+.pano-label {
+  position: absolute;
+  bottom: 72px;
+  left: 5%;
+  z-index: 20;
+  max-width: 480px;
+}
+
+.pano-label.visible .pano-eyebrow,
+.pano-label.visible .pano-room-name span,
+.pano-label.visible .pano-tag {
+  animation: labelFadeIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  opacity: 0;
+}
+
+.pano-label.hidden .pano-eyebrow,
+.pano-label.hidden .pano-room-name span,
+.pano-label.hidden .pano-tag {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+@keyframes labelFadeIn {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.pano-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a2bb24;
+  font-family: var(--font-sans, 'Montserrat', sans-serif);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  animation-delay: 0ms;
+}
+
+.pano-eyebrow-line {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: #a2bb24;
+  flex-shrink: 0;
+}
+
+.pano-room-name {
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: clamp(42px, 5.5vw, 72px);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.0;
+  color: #F5F2EE;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+}
+
+.pano-room-name span {
+  display: block;
+  animation-delay: 60ms;
+}
+
+.pano-room-name span:nth-child(2) {
+  animation-delay: 120ms;
+}
+
+.pano-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pano-tag {
+  display: inline-block;
+  font-family: var(--font-sans, 'Montserrat', sans-serif);
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245, 242, 238, 0.7);
+  border: 1px solid rgba(245, 242, 238, 0.2);
+  padding: 5px 12px;
+  border-radius: 2px;
+  animation-delay: 120ms;
+}
+
+.pano-tag:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+/* ─── Progress dots ───────────────────────────────────────────────────────── */
+.pano-dots {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pano-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(245, 242, 238, 0.3);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pano-dot.active {
+  width: 22px;
+  background: #a2bb24;
+  border-radius: 2px;
+}
+
+/* ─── Room counter ────────────────────────────────────────────────────────── */
+.pano-counter {
+  position: absolute;
+  bottom: 24px;
+  right: 5%;
+  z-index: 20;
+  font-family: var(--font-serif, 'Cormorant Garamond', serif);
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: rgba(245, 242, 238, 0.5);
+}
+
+/* ─── Drag hint ───────────────────────────────────────────────────────────── */
+.pano-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: hintFade 0.6s ease forwards;
+  pointer-events: none;
+}
+
+@keyframes hintFade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+.pano-hint-arrows {
+  font-family: var(--font-sans, 'Montserrat', sans-serif);
+  font-size: 22px;
+  color: rgba(245, 242, 238, 0.7);
+  letter-spacing: 12px;
+  animation: hintBounce 1.6s ease-in-out infinite;
+}
+
+@keyframes hintBounce {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(6px); }
+}
+
+.pano-hint-text {
+  font-family: var(--font-sans, 'Montserrat', sans-serif);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(245, 242, 238, 0.5);
+}
+
+/* ─── Empty state ─────────────────────────────────────────────────────────── */
+.pano-empty {
+  width: 100%;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a0a;
+}
+
+.pano-empty-inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.pano-empty-icon {
+  font-size: 42px;
+  color: #a2bb24;
+  opacity: 0.5;
+}
+
+.pano-empty-text {
+  font-family: var(--font-sans, 'Montserrat', sans-serif);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(245, 242, 238, 0.4);
+}
+
+/* ─── Cursor tracking (JS-driven position via CSS variable or direct style) ── */
+/* The cursor position is updated by JS; this ensures it follows the mouse */
